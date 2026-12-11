@@ -18,7 +18,7 @@ file "#{mruby_dir}/ci_build_config.rb" => [mruby_dir, ".ci_build_config.rb"] do
 end
 
 # mingw-w64 14.0+ declares mkdtemp() in stdlib.h, which conflicts with the
-# static mkdtemp() in mruby-io's test of mruby <= 3.4.0. Backport the guard
+# static mkdtemp() in mruby-io's test of mruby <= 4.1.1. Backport the guard
 # from mruby master. Does nothing once the file already has a guard.
 task :patch_mruby_io_test => mruby_dir do
   path = "#{mruby_dir}/mrbgems/mruby-io/test/mruby_io_test.c"

@@ -6,12 +6,19 @@ class FileStatTest
     ensure
       system("chmod 644 #{path}")
     end
+
+    # mrb_sys_fail() raises SystemCallError (such as Errno::ENOENT) when
+    # mruby-errno is in the build, as it is with mruby 4.x, and RuntimeError
+    # otherwise
+    def sys_fail_error
+      Object.const_defined?(:SystemCallError) ? SystemCallError : RuntimeError
+    end
   end
 end
 
 assert 'File::Stat.new' do
   assert_kind_of File::Stat, File::Stat.new('README.md')
-  assert_raise(RuntimeError){ File::Stat.new('unknown.file') }
+  assert_raise(FileStatTest.sys_fail_error){ File::Stat.new('unknown.file') }
 end
 
 assert 'File.stat' do
@@ -363,7 +370,7 @@ assert 'File::Stat#chardev?' do
   begin
     stat = File::Stat.new('/dev/tty')
     assert_true stat.chardev?
-  rescue RuntimeError
+  rescue FileStatTest.sys_fail_error
     skip '/dev/tty is not found'
   end
 end

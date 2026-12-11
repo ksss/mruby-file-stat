@@ -12,13 +12,23 @@ jobs:
   ubuntu-latest-gcc:
     strategy:
       matrix:
+        # The latest patch release of the three newest mruby minor versions,
+        # plus the mruby that h2o bundles (see "Supported mruby versions"
+        # in README.md)
         mruby-version:
-          - 3.0.0
           - 3.1.0
-          - 3.2.0
+          - 3.4.0
+          - 4.0.0
+          - 4.1.1
         disable-presym:
           - 'true'
           - 'false'
+        exclude:
+          # mruby 4.0 removed MRB_NO_PRESYM: presym is always on
+          - mruby-version: 4.0.0
+            disable-presym: 'true'
+          - mruby-version: 4.1.1
+            disable-presym: 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,13 +46,23 @@ jobs:
   ubuntu-latest-clang:
     strategy:
       matrix:
+        # The latest patch release of the three newest mruby minor versions,
+        # plus the mruby that h2o bundles (see "Supported mruby versions"
+        # in README.md)
         mruby-version:
-          - 3.0.0
           - 3.1.0
-          - 3.2.0
+          - 3.4.0
+          - 4.0.0
+          - 4.1.1
         disable-presym:
           - 'true'
           - 'false'
+        exclude:
+          # mruby 4.0 removed MRB_NO_PRESYM: presym is always on
+          - mruby-version: 4.0.0
+            disable-presym: 'true'
+          - mruby-version: 4.1.1
+            disable-presym: 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -60,13 +80,23 @@ jobs:
   ubuntu-latest-mingw:
     strategy:
       matrix:
+        # The latest patch release of the three newest mruby minor versions,
+        # plus the mruby that h2o bundles (see "Supported mruby versions"
+        # in README.md)
         mruby-version:
-          - 3.0.0
           - 3.1.0
-          - 3.2.0
+          - 3.4.0
+          - 4.0.0
+          - 4.1.1
         disable-presym:
           - 'true'
           - 'false'
+        exclude:
+          # mruby 4.0 removed MRB_NO_PRESYM: presym is always on
+          - mruby-version: 4.0.0
+            disable-presym: 'true'
+          - mruby-version: 4.1.1
+            disable-presym: 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -85,13 +115,23 @@ jobs:
   windows-mingw:
     strategy:
       matrix:
+        # The latest patch release of the three newest mruby minor versions,
+        # plus the mruby that h2o bundles (see "Supported mruby versions"
+        # in README.md)
         mruby-version:
-          - 3.0.0
           - 3.1.0
-          - 3.2.0
+          - 3.4.0
+          - 4.0.0
+          - 4.1.1
         disable-presym:
           - 'true'
           - 'false'
+        exclude:
+          # mruby 4.0 removed MRB_NO_PRESYM: presym is always on
+          - mruby-version: 4.0.0
+            disable-presym: 'true'
+          - mruby-version: 4.1.1
+            disable-presym: 'true'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4

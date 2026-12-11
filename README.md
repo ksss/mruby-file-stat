@@ -68,6 +68,10 @@ MRuby::Build.new do |conf|
 end
 ```
 
+`atime`, `mtime`, `ctime` and `birthtime` are `Time.at` of the struct's fields.
+The gem depends on mruby-time for that, unless a gem configured before it
+declares a conflict with mruby-time: such a gem brings its own `Time`.
+
 ## Homepage
 
 https://github.com/ksss/mruby-file-stat

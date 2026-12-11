@@ -11,7 +11,10 @@ end
 
 assert 'File::Stat.new' do
   assert_kind_of File::Stat, File::Stat.new('README.md')
-  assert_raise(RuntimeError){ File::Stat.new('unknown.file') }
+  # mrb_sys_fail() raises SystemCallError (Errno::ENOENT) when mruby-errno
+  # is in the build, as it is with mruby 4.x, and RuntimeError otherwise
+  error = Object.const_defined?(:SystemCallError) ? SystemCallError : RuntimeError
+  assert_raise(error){ File::Stat.new('unknown.file') }
 end
 
 assert 'File.stat' do

@@ -7,6 +7,8 @@ MRuby::Build.new do |conf|
   toolchain :gcc
   conf.enable_test
   if ENV['DISABLE_PRESYM'] == 'true'
+    # mruby 4.0 removed disable_presym: presym is always on
+    raise "DISABLE_PRESYM is not supported by this mruby" unless conf.respond_to?(:disable_presym)
     conf.disable_presym
   end
 

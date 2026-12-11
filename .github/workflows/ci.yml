@@ -14,11 +14,15 @@ jobs:
       matrix:
         mruby-version:
           - 3.0.0
-          - 3.1.0
-          - 3.2.0
+          - 3.4.0
+          - 4.1.1
         disable-presym:
           - 'true'
           - 'false'
+        exclude:
+          # mruby 4.0 removed MRB_NO_PRESYM: presym is always on
+          - mruby-version: 4.1.1
+            disable-presym: 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,11 +42,15 @@ jobs:
       matrix:
         mruby-version:
           - 3.0.0
-          - 3.1.0
-          - 3.2.0
+          - 3.4.0
+          - 4.1.1
         disable-presym:
           - 'true'
           - 'false'
+        exclude:
+          # mruby 4.0 removed MRB_NO_PRESYM: presym is always on
+          - mruby-version: 4.1.1
+            disable-presym: 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -62,11 +70,15 @@ jobs:
       matrix:
         mruby-version:
           - 3.0.0
-          - 3.1.0
-          - 3.2.0
+          - 3.4.0
+          - 4.1.1
         disable-presym:
           - 'true'
           - 'false'
+        exclude:
+          # mruby 4.0 removed MRB_NO_PRESYM: presym is always on
+          - mruby-version: 4.1.1
+            disable-presym: 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -87,11 +99,15 @@ jobs:
       matrix:
         mruby-version:
           - 3.0.0
-          - 3.1.0
-          - 3.2.0
+          - 3.4.0
+          - 4.1.1
         disable-presym:
           - 'true'
           - 'false'
+        exclude:
+          # mruby 4.0 removed MRB_NO_PRESYM: presym is always on
+          - mruby-version: 4.1.1
+            disable-presym: 'true'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4

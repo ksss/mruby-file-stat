@@ -72,6 +72,15 @@ end
 The gem depends on mruby-time for that, unless a gem configured before it
 declares a conflict with mruby-time: such a gem brings its own `Time`.
 
+## Supported mruby versions
+
+CI tests the latest patch release of the three newest mruby minor versions,
+plus the mruby that [h2o](https://github.com/h2o/h2o) bundles in `deps/mruby`.
+Currently: 3.1.0 (h2o), 3.4.0, 4.0.0 and 4.1.1.
+
+When mruby releases a new minor version, or h2o updates its bundled mruby,
+update the matrix in `.github/workflows/ci.yml` and this list.
+
 ## Homepage
 
 https://github.com/ksss/mruby-file-stat

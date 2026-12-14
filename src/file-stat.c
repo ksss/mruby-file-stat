@@ -2,7 +2,38 @@
  * original is https://github.com/ruby/ruby/blob/trunk/file.c
  */
 
-#include "config.h"
+/*
+ * What autoconf's config.h answered, decided from the platform macros
+ * instead, so a build needs no configure step. The names are autoconf's,
+ * and the rest of the file reads as before.
+ */
+#if defined(_WIN32) || defined(_WIN64)
+/* _stat64: no lstat, getgroups, st_blksize, st_blocks or sub-second times */
+#else
+# define HAVE_LSTAT 1
+# define HAVE_GETGROUPS 1
+# define HAVE_STRUCT_STAT_ST_BLKSIZE 1
+# define HAVE_STRUCT_STAT_ST_BLOCKS 1
+# if defined(__APPLE__)
+/* Darwin names the timespec fields st_*timespec, and has no st_*tim */
+#  define HAVE_STRUCT_STAT_ST_ATIMESPEC 1
+#  define HAVE_STRUCT_STAT_ST_MTIMESPEC 1
+#  define HAVE_STRUCT_STAT_ST_CTIMESPEC 1
+#  define HAVE_STRUCT_STAT_ST_BIRTHTIMESPEC 1
+# else
+/* POSIX.1-2008 st_*tim: glibc, musl (so emscripten too), the BSDs, Solaris, Cygwin */
+#  define HAVE_STRUCT_STAT_ST_ATIM 1
+#  define HAVE_STRUCT_STAT_ST_MTIM 1
+#  define HAVE_STRUCT_STAT_ST_CTIM 1
+#  if defined(__FreeBSD__) || defined(__NetBSD__)
+#   define HAVE_STRUCT_STAT_ST_BIRTHTIMESPEC 1
+#  endif
+# endif
+# if defined(__linux__)
+/* glibc 2.28+ and musl have major() and minor() here, not in sys/types.h */
+#  define HAVE_SYS_SYSMACROS_H 1
+# endif
+#endif
 
 #include "mruby.h"
 #include "mruby/string.h"
